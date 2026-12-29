@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block isi %}
+<section class="hero">
+  <h1>Sistem Manajemen Pesantren Mahasiswa</h1>
+  <p>Satu tempat untuk data santri mahasiswa, pendampingan musyrif, dan kegiatan pengurus.</p>
+  <a class="tombol" href="{{ url_for('dashboard' if g.user else 'login') }}">{{ 'Buka dashboard' if g.user else 'Masuk ke SIPEMA' }}</a>
+</section>
+<section class="kisi">
+  <div><h2>Mahasiswa</h2><p>Melihat profil dan musyrif pendamping.</p></div>
+  <div><h2>Musyrif</h2><p>Memantau mahasiswa binaan masing-masing.</p></div>
+  <div><h2>Pengurus</h2><p>Melihat data seluruh mahasiswa pesantren.</p></div>
+</section>
+<p>Belum punya akun? Pendaftaran dilakukan oleh admin pesantren.</p>
+{% endblock %}

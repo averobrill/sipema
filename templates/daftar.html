@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block isi %}
+<h1>Pendaftaran akun</h1>
+<form class="kartu" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label>Nama lengkap <input name="nama" maxlength="100" value="{{ request.form.get('nama', '') }}" required></label>
+  <label>Username <input name="username" maxlength="50" value="{{ request.form.get('username', '') }}" required></label>
+  <label>Password <input name="password" type="password" minlength="8" required></label>
+  <label>Role
+    <select name="role" id="role">
+      {% for r in roles %}<option value="{{ r }}" {{ 'selected' if request.form.get('role', 'mahasiswa') == r }}>{{ r|capitalize }}</option>{% endfor %}
+    </select>
+  </label>
+  <div class="grup" id="khusus-mahasiswa">
+  <label>NIM <input name="nim" maxlength="30" value="{{ request.form.get('nim', '') }}"></label>
+  <label>Musyrif
+    <select name="musyrif_id">
+      <option value="">Belum ditentukan</option>
+      {% for s in musyrif %}<option value="{{ s['id'] }}" {{ 'selected' if request.form.get('musyrif_id') == s['id']|string }}>{{ s['nama'] }}</option>{% endfor %}
+    </select>
+  </label>
+  </div>
+  <button class="tombol">Daftarkan akun</button>
+</form>
+<script>
+  const role = document.getElementById("role");
+  const grup = document.getElementById("khusus-mahasiswa");
+  function aturIsian() {
+    grup.hidden = role.value !== "mahasiswa";
+  }
+  role.addEventListener("change", aturIsian);
+  aturIsian();
+</script>
+{% endblock %}

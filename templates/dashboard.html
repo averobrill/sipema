@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block isi %}
+<h1>Assalamu’alaikum, {{ g.user['nama'] }}</h1>
+<p>Anda masuk sebagai {{ g.user['role'] }}.</p>
+
+{% if jumlah %}
+<section class="kisi">
+  {% for role, n in jumlah.items() %}<div><strong>{{ n }}</strong><p>{{ role|capitalize }}</p></div>{% endfor %}
+</section>
+{% endif %}
+
+{% if g.user['role'] == 'mahasiswa' %}
+<div class="kartu">
+  <p>NIM: {{ g.user['nim'] or '-' }}</p>
+  <p>Musyrif: {{ musyrif['nama'] if musyrif else 'Belum ditentukan' }}</p>
+</div>
+{% elif g.user['role'] in ('musyrif', 'pengurus') %}
+<h2>{{ 'Mahasiswa binaan saya' if g.user['role'] == 'musyrif' else 'Data mahasiswa' }}</h2>
+<div class="gulir"><table>
+  <tr><th>Nama</th><th>NIM</th>{% if g.user['role'] == 'pengurus' %}<th>Musyrif</th>{% endif %}</tr>
+  {% for m in mahasiswa %}
+  <tr><td>{{ m['nama'] }}</td><td>{{ m['nim'] or '-' }}</td>{% if g.user['role'] == 'pengurus' %}<td>{{ m['musyrif'] or '-' }}</td>{% endif %}</tr>
+  {% else %}
+  <tr><td colspan="3">Belum ada mahasiswa. Admin dapat menambahkannya.</td></tr>
+  {% endfor %}
+</table></div>
+{% elif g.user['role'] == 'admin' %}
+<a class="tombol" href="{{ url_for('daftar') }}">Daftarkan akun baru</a>
+{% endif %}
+{% endblock %}

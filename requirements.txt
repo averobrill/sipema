@@ -1,0 +1,2 @@
+Flask
+PyMySQL[rsa]>=1.1
